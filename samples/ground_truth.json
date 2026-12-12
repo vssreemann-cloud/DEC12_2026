@@ -1,0 +1,241 @@
+{
+  "samples": [
+    {
+      "slug": "apex-cloud-usd",
+      "title": "Apex Cloud Infrastructure (USD)",
+      "subtitle": "Clean multi-line enterprise SaaS invoice with volume discount and state sales tax",
+      "currency": "USD",
+      "sourceFormat": "pdf",
+      "tags": ["USD", "Multi-Item", "Discount", "Valid"],
+      "hasDiscrepancy": false,
+      "groundTruth": {
+        "vendorName": "Apex Cloud Infrastructure Inc.",
+        "vendorTaxId": "US-EIN-94-3829104",
+        "vendorAddress": "450 Mission St, Suite 1400, San Francisco, CA 94105",
+        "invoiceNumber": "INV-2026-4418",
+        "invoiceDate": "2026-11-12",
+        "dueDate": "2026-12-12",
+        "purchaseOrderNumber": "PO-88320",
+        "currency": "USD",
+        "lineItems": [
+          {
+            "id": "li-1",
+            "description": "Managed Kubernetes Cluster - Production (32 vCPU)",
+            "hsnSac": null,
+            "quantity": 2,
+            "unitPrice": 1250.0,
+            "taxRate": null,
+            "amount": 2500.0
+          },
+          {
+            "id": "li-2",
+            "description": "High-Throughput Object Storage (10 TB)",
+            "hsnSac": null,
+            "quantity": 10,
+            "unitPrice": 45.0,
+            "taxRate": null,
+            "amount": 450.0
+          },
+          {
+            "id": "li-3",
+            "description": "24/7 Enterprise SLA & Dedicated Security Audit",
+            "hsnSac": null,
+            "quantity": 1,
+            "unitPrice": 650.0,
+            "taxRate": null,
+            "amount": 650.0
+          }
+        ],
+        "subtotal": 3600.0,
+        "tax": 282.75,
+        "cgst": null,
+        "sgst": null,
+        "igst": null,
+        "discount": 200.0,
+        "additionalCharges": 75.0,
+        "grandTotal": 3757.75,
+        "notes": "Net 30 payment terms. Wire transfer details on file."
+      }
+    },
+    {
+      "slug": "bharat-gst-inr",
+      "title": "Bharat Precision Components (INR GST)",
+      "subtitle": "Indian GST Tax Invoice with HSN codes, CGST 9%, SGST 9%, and freight charges",
+      "currency": "INR",
+      "sourceFormat": "pdf",
+      "tags": ["INR", "CGST + SGST", "HSN", "Valid"],
+      "hasDiscrepancy": false,
+      "groundTruth": {
+        "vendorName": "Bharat Precision Components Pvt. Ltd.",
+        "vendorTaxId": "29AABCB4129M1Z5",
+        "vendorAddress": "Plot 42, Peenya Industrial Area Phase II, Bengaluru 560058",
+        "invoiceNumber": "BPC/26-27/0894",
+        "invoiceDate": "2026-11-18",
+        "dueDate": "2026-12-03",
+        "purchaseOrderNumber": "PO-IND-7712",
+        "currency": "INR",
+        "lineItems": [
+          {
+            "id": "li-1",
+            "description": "CNC Machined Aluminum Flange 6061-T6",
+            "hsnSac": "76169990",
+            "quantity": 50,
+            "unitPrice": 420.0,
+            "taxRate": 18,
+            "amount": 21000.0
+          },
+          {
+            "id": "li-2",
+            "description": "Precision Stainless Bearing Housing SS316",
+            "hsnSac": "84833000",
+            "quantity": 20,
+            "unitPrice": 1150.0,
+            "taxRate": 18,
+            "amount": 23000.0
+          }
+        ],
+        "subtotal": 44000.0,
+        "tax": 7920.0,
+        "cgst": 3960.0,
+        "sgst": 3960.0,
+        "igst": 0.0,
+        "discount": 1000.0,
+        "additionalCharges": 850.0,
+        "grandTotal": 51770.0,
+        "notes": "Subject to Bengaluru jurisdiction. Intra-state supply under Karnataka GST."
+      }
+    },
+    {
+      "slug": "kestrel-discrepancy-eur",
+      "title": "Kestrel Industrial Logistics (EUR Discrepancy)",
+      "subtitle": "Invoice containing intentional line-item arithmetic mismatch and due-date inconsistency",
+      "currency": "EUR",
+      "sourceFormat": "pdf",
+      "tags": ["EUR", "Math Mismatch", "Date Error", "Audit Test"],
+      "hasDiscrepancy": true,
+      "groundTruth": {
+        "vendorName": "Kestrel Industrial Logistics GmbH",
+        "vendorTaxId": "DE298471653",
+        "vendorAddress": "Hafenstrasse 18, 20457 Hamburg, Germany",
+        "invoiceNumber": "KL-2026-1190",
+        "invoiceDate": "2026-11-25",
+        "dueDate": "2026-11-10",
+        "purchaseOrderNumber": "PO-EU-3041",
+        "currency": "EUR",
+        "lineItems": [
+          {
+            "id": "li-1",
+            "description": "Refrigerated Container Freight - Rotterdam to Hamburg",
+            "hsnSac": null,
+            "quantity": 3,
+            "unitPrice": 840.0,
+            "taxRate": 19,
+            "amount": 2650.0
+          },
+          {
+            "id": "li-2",
+            "description": "Customs Brokerage & Clearance Fee",
+            "hsnSac": null,
+            "quantity": 1,
+            "unitPrice": 320.0,
+            "taxRate": 19,
+            "amount": 320.0
+          }
+        ],
+        "subtotal": 2970.0,
+        "tax": 564.3,
+        "cgst": null,
+        "sgst": null,
+        "igst": null,
+        "discount": 0.0,
+        "additionalCharges": 95.0,
+        "grandTotal": 3790.0,
+        "notes": "Intentional test discrepancy: Line 1 (3 x 840 = 2520, billed 2650), Grand Total billed 3790 vs 3629.30, Due Date before Invoice Date."
+      }
+    },
+    {
+      "slug": "pacific-multipage-usd",
+      "title": "Pacific Medical Diagnostics (2-Page PDF)",
+      "subtitle": "Multi-page PDF invoice with 6 clinical equipment line items across 2 pages",
+      "currency": "USD",
+      "sourceFormat": "pdf",
+      "tags": ["USD", "Multi-Page PDF", "6 Line Items", "Valid"],
+      "hasDiscrepancy": false,
+      "groundTruth": {
+        "vendorName": "Pacific Medical Diagnostics LLC",
+        "vendorTaxId": "US-EIN-81-5902341",
+        "vendorAddress": "1200 Harbor Blvd, Seattle, WA 98101",
+        "invoiceNumber": "PMD-90412",
+        "invoiceDate": "2026-11-05",
+        "dueDate": "2026-12-05",
+        "purchaseOrderNumber": "PO-MED-5590",
+        "currency": "USD",
+        "lineItems": [
+          {
+            "id": "li-1",
+            "description": "Digital Spirometer Sensor Module V4",
+            "hsnSac": null,
+            "quantity": 4,
+            "unitPrice": 380.0,
+            "taxRate": null,
+            "amount": 1520.0
+          },
+          {
+            "id": "li-2",
+            "description": "Sterile Calibration Cartridge Pack (24-count)",
+            "hsnSac": null,
+            "quantity": 6,
+            "unitPrice": 115.0,
+            "taxRate": null,
+            "amount": 690.0
+          },
+          {
+            "id": "li-3",
+            "description": "Portable Pulse Oximetry Probe Kit",
+            "hsnSac": null,
+            "quantity": 5,
+            "unitPrice": 210.0,
+            "taxRate": null,
+            "amount": 1050.0
+          },
+          {
+            "id": "li-4",
+            "description": "Thermal Diagnostic Chart Paper Rolls (Box of 50)",
+            "hsnSac": null,
+            "quantity": 3,
+            "unitPrice": 85.0,
+            "taxRate": null,
+            "amount": 255.0
+          },
+          {
+            "id": "li-5",
+            "description": "ISO-13485 On-Site Annual Instrument Calibration",
+            "hsnSac": null,
+            "quantity": 1,
+            "unitPrice": 900.0,
+            "taxRate": null,
+            "amount": 900.0
+          },
+          {
+            "id": "li-6",
+            "description": "Cold-Chain Express Bio-Transport Crating",
+            "hsnSac": null,
+            "quantity": 2,
+            "unitPrice": 140.0,
+            "taxRate": null,
+            "amount": 280.0
+          }
+        ],
+        "subtotal": 4695.0,
+        "tax": 422.55,
+        "cgst": null,
+        "sgst": null,
+        "igst": null,
+        "discount": 150.0,
+        "additionalCharges": 60.0,
+        "grandTotal": 5027.55,
+        "notes": "Multi-page medical supply shipment. Warranty certificate enclosed."
+      }
+    }
+  ]
+}

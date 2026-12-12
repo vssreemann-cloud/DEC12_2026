@@ -1,0 +1,156 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-monument: "Cinzel", Georgia, serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #080a0f;
+    color: #f1f5f9;
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-monument {
+    font-family: var(--font-monument);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Techfest-inspired chamfered HUD navigation dock & obsidian glass surfaces */
+.hud-trapezoid {
+  clip-path: polygon(0 0, 100% 0, calc(100% - 22px) 100%, 22px 100%);
+}
+
+.hud-bevel-btn {
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+}
+
+/* Translucent obsidian surfaces without heavy backdrop-blur stalls over WebGL/Canvas */
+.hud-glass-panel {
+  background: linear-gradient(160deg, rgba(16, 22, 36, 0.9) 0%, rgba(10, 14, 24, 0.92) 100%);
+  border: 1px solid rgba(203, 213, 225, 0.14);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 20px 45px -20px rgba(0, 0, 0, 0.8);
+}
+
+.hud-glass-panel-interactive {
+  background: linear-gradient(160deg, rgba(16, 22, 36, 0.88) 0%, rgba(10, 14, 24, 0.92) 100%);
+  border: 1px solid rgba(203, 213, 225, 0.14);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 20px 45px -20px rgba(0, 0, 0, 0.8);
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1), border-color 220ms ease, box-shadow 220ms ease;
+}
+
+.hud-glass-panel-interactive:hover {
+  transform: translateY(-2px);
+  border-color: rgba(163, 230, 53, 0.35);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    0 24px 50px -20px rgba(0, 0, 0, 0.9);
+}
+
+.hud-dock-rail {
+  background: rgba(11, 15, 25, 0.9);
+  border: 1px solid rgba(203, 213, 225, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    0 18px 40px -12px rgba(0, 0, 0, 0.85);
+}
+
+/* Continuous laser scan & telemetry sweep keyframes (compositor-only transform/opacity) */
+@keyframes hud-laser-sweep {
+  0% {
+    transform: translateY(-8%);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.95;
+  }
+  88% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translateY(108%);
+    opacity: 0;
+  }
+}
+
+@keyframes hud-shimmer-x {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(200%);
+  }
+}
+
+@keyframes hud-float-slow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-laser-sweep {
+  animation: hud-laser-sweep 3.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.animate-shimmer-x {
+  animation: hud-shimmer-x 2.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.animate-float-slow {
+  animation: hud-float-slow 5.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-laser-sweep,
+  .animate-shimmer-x,
+  .animate-float-slow {
+    animation: none !important;
+  }
+  .hud-glass-panel-interactive:hover {
+    transform: none;
+  }
+}
+
+/* Custom subtle dark scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #080a0f;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1f2937;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #334155;
+}

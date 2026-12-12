@@ -1,0 +1,6 @@
+{
+  "name": "InvoiceIQ",
+  "description": "Intelligent Invoice & Receipt Data Extraction System with multimodal OCR, financial validation, review workflow, analytics, and CSV export.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
